@@ -10,6 +10,7 @@ import modelo.Alumno;
 
 import java.nio.file.Path;
 import java.sql.SQLException;
+import java.util.List;
 
 public class Principal {
     public static void main(String[] args) {
@@ -23,15 +24,24 @@ public class Principal {
             System.out.println("Tablas creadas");
 
             // 1.Insertar dos alumnos: el id lo genera MySQL
-            Alumno pepe = alumnoDAO.insertar(new Alumno("Pepe Soto", "pepe11@gmail.com", "DAM"));
-            Alumno erik = alumnoDAO.insertar(new Alumno("Erik Pierde", "erik11@email.com", "ASIR"));
-            System.out.println("Insertado: " + pepe);
-            System.out.println("Insertado: " + erik);
+//            Alumno pepe = alumnoDAO.insertar(new Alumno("Pepe Soto", "pepe3@gmail.com", "DAM"));
+//            Alumno erik = alumnoDAO.insertar(new Alumno("Erik Pierde", "erik3@email.com", "ASIR"));
+//            System.out.println("Insertado: " + pepe);
+//            System.out.println("Insertado: " + erik);
 
             // 2. Buscar por el ID generado
-            System.out.println("Encontrado? " + alumnoDAO.buscar(pepe.getId()));
-            System.out.println("Encontrado? " + alumnoDAO.buscar(999));
+//            System.out.println("Encontrado? " + alumnoDAO.buscar(pepe.getId()));
+//            System.out.println("Encontrado? " + alumnoDAO.buscar(999));
 
+//            // Mostrar listado como tabla
+//            mostrarTabla(alumnoDAO.nombresColumnas(), alumnoDAO.listar());
+//
+//            // Filtrar por ciclo
+//            System.out.println("Alumnos de DAM: ");
+//            mostrarTabla(alumnoDAO.nombresColumnas(), alumnoDAO.buscarPorCiclo("DAM"));
+
+            alumnoDAO.listar();
+            System.out.println(alumnoDAO.nombresColumnas());
 
         } catch (DAOException e) {
             System.err.println("(Generado en Main). Error al acceder a la base de datos: " + e.getMessage());
@@ -46,4 +56,19 @@ public class Principal {
 
     } // Fin del main
 
+    private static void mostrarTabla(List<String> columnas, List<Alumno> alumnos) {
+        for (String columna : columnas) {
+            System.out.printf("%-22s", columna);
+        }
+        System.out.println();
+        System.out.println("-".repeat(22 * columnas.size()));
+        for (Alumno alumno : alumnos) {
+            System.out.printf("%-22d%-22s%-22s%n",
+                    alumno.getId(),
+                    alumno.getNombre(),
+                    alumno.getEmail(),
+                    alumno.getCiclo());
+        }
+
+    }
 } // Fin de la clase

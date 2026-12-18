@@ -18,6 +18,8 @@ public class AlumnoDAOImpl implements AlumnoDAO {
     private final String SQL_LISTAR = "SELECT * FROM alumnos ORDER BY id_alumno";
     private final String SQL_BUSCARPORCICLO = "SELECT * FROM alumnos WHERE ciclo = ? ORDER BY nombre ASC";
 
+    private final String SQL_COLUMNAS = "SELECT * FROM alumnos LIMIT 0";
+
     // Atributo ConexionBD
     private final ConexionBD conn;
 
@@ -119,6 +121,22 @@ public class AlumnoDAOImpl implements AlumnoDAO {
             return alumnos;
         } catch (SQLException e) {
             throw new DAOException("Error en buscar por ciclo ", e);
+        }
+    }
+
+    @Override
+    public List<String> nombresColumnas() throws DAOException {
+        try (Connection conexion = conn.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(SQL_COLUMNAS);
+             ResultSet rs = ps.executeQuery()) {
+            ResultSetMetaData metadatos = rs.getMetaData();
+            List<String> nombreColumnas = new ArrayList<>();
+            for (int i = 1; i <= metadatos.getColumnCount(); i++) {
+                nombresColumnas().add(metadatos.getColumnLabel(i));
+            }
+            return nombreColumnas;
+        } catch (SQLException e){
+            throw new DAOException("Error en nombresColumnas ", e);
         }
     }
 
